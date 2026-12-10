@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نتائج مقياس العهود التسعة | د. خالد غطّاس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <style>
+    :root {
+      --bg: #f5f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f8f9f6;
+      --green-950: #082414;
+      --green-900: #0d3a20;
+      --green-800: #14532d;
+      --green-700: #1b6539;
+      --green-100: #dcfce7;
+      --teal-700: #0f766e;
+      --teal-100: #e0f5f2;
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --gold: #b89146;
+      --gold-soft: rgba(184, 145, 70, 0.14);
+      --text: #111827;
+      --text-secondary: #374151;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-soft: #eceee8;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 14px 36px rgba(13, 58, 32, 0.09);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(20, 83, 45, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 8% 100%, rgba(184, 145, 70, 0.09) 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 26px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      opacity: 0;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-in {
+        opacity: 1;
+        animation: none;
+      }
+      .bar-fill, .ring-progress {
+        transition: none !important;
+      }
+    }
+
+    .demo-banner {
+      display: none;
+      background: var(--amber-100);
+      color: #78350f;
+      border: 1px solid #f6d365;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--green-950) 0%, var(--green-800) 62%, var(--green-700) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(184, 145, 70, 0.38);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.85;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -70px;
+      top: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 145, 70, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-frame {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      border: 2px solid rgba(184, 145, 70, 0.82);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #dcfce7;
+      margin-bottom: 4px;
+    }
+
+    .gold-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(1.42rem, 2.5vw, 1.92rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.91rem;
+    }
+
+    .book-tag {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(184, 145, 70, 0.45);
+      color: #f8fafc;
+      padding: 9px 18px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .book-tag span {
+      display: block;
+      font-size: 0.73rem;
+      color: #dcfce7;
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 740px) {
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .book-tag {
+        align-self: flex-start;
+      }
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.38fr;
+      gap: 20px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .overall-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .score-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: #eaede8;
+      stroke-width: 9;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--green-800);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .overall-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--green-800);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overall-denom {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .score-summary-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .tier-high {
+      background: var(--green-100);
+      color: var(--green-800);
+    }
+
+    .tier-mid {
+      background: var(--teal-100);
+      color: var(--teal-700);
+    }
+
+    .tier-low {
+      background: var(--amber-100);
+      color: var(--amber-700);
+    }
+
+    .overall-note {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .insights-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .insight-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .insight-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-800);
+    }
+
+    .insight-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .card-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 345px;
+      width: 100%;
+      margin: auto 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sort-toggle {
+      display: inline-flex;
+      background: #e9ece6;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--surface);
+      color: var(--green-800);
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+    }
+
+    .covenants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 960px) {
+      .covenants-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .covenants-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .covenant-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .covenant-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(20, 83, 45, 0.22);
+    }
+
+    .covenant-card.is-top {
+      border-color: rgba(184, 145, 70, 0.45);
+    }
+
+    .covenant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .covenant-titles {
+      min-width: 0;
+      text-align: right;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+    }
+
+    .covenant-ar {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .rank-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: #856224;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .covenant-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .score-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .progress-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: #eaede8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .covenant-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .card-footer-box {
+      margin-top: auto;
+      background: var(--surface-soft);
+      border-inline-start: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .card-footer-title {
+      display: block;
+      font-weight: 700;
+      color: var(--green-800);
+      margin-bottom: 2px;
+      font-size: 0.79rem;
+    }
+
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .feedback-card h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feedback-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--green-800);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.81rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .animate-in {
+        opacity: 1 !important;
+        animation: none !important;
+      }
+      .actions-bar, .demo-banner, .feedback-card, .sort-toggle {
+        display: none !important;
+      }
+      .card, .covenant-card, .hero-banner {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="demoBanner" class="demo-banner">
+      معاينة تجريبية بأرقام افتراضية: عند ربط هذا الرابط بمقياس العهود التسعة ستظهر نتائج كل مشارك تلقائيًا.
+    </div>
+
+    <header class="hero-banner animate-in">
+      <div class="hero-inner">
+        <div class="hero-brand">
+          <div class="logo-frame">
+            <img src="./logo.png" alt="شعار د. خالد غطّاس" />
+          </div>
+          <div>
+            <div class="brand-eyebrow">
+              <span class="gold-dot"></span>
+              <span>د. خالد غطّاس • الكتاب المفقود</span>
+            </div>
+            <h1 class="hero-title">نتائجك في مقياس العهود التسعة</h1>
+            <p class="hero-subtitle">قراءة شخصية لتقييمك الذاتي عبر العهود التسعة على مقياس من 1 إلى 10</p>
+          </div>
+        </div>
+        <div class="book-tag">
+          عهدٌ على الخير الإنسانيّ
+          <span>The Nine Promises Assessment</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="top-grid animate-in delay-1">
+      <div class="card overall-card">
+        <div>
+          <div class="section-kicker">المعدل العام (Overall Score)</div>
+          <div class="score-hero-row">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                <circle class="ring-track" cx="56" cy="56" r="46" />
+                <circle id="ringProgress" class="ring-progress" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
+              </svg>
+              <div class="ring-center">
+                <span id="overallNumber" class="overall-number">0.00</span>
+                <span class="overall-denom">/ 10</span>
+              </div>
+            </div>
+            <div class="score-summary-col">
+              <span id="overallTier" class="tier-badge tier-mid">مستوى متوازن نامٍ</span>
+              <p id="overallSummary" class="overall-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insights-box">
+          <div class="insight-row">
+            <span class="insight-label">أبرز نقاط القوّة لديك</span>
+            <span id="topStrengths" class="insight-value"></span>
+          </div>
+          <div class="insight-row">
+            <span class="insight-label">الأولوية للتطوير في المرحلة القادمة</span>
+            <span id="growthAreas" class="insight-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <h2 class="card-title">توازنك في العهود التسعة</h2>
+        <p class="card-sub">نظرة شاملة على درجاتك في كل عهد من 1 إلى 10</p>
+        <div class="chart-wrap">
+          <canvas id="radarChart" aria-label="Chart of The Nine Promises scores"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="animate-in delay-2">
+      <div class="section-header">
+        <h2>تفاصيل كل عهد وخطوة التطوير المقترحة</h2>
+        <div class="sort-toggle" role="group" aria-label="ترتيب البطاقات">
+          <button id="sortHighBtn" class="sort-btn active" type="button">الأعلى إلى الأقل</button>
+          <button id="sortLowBtn" class="sort-btn" type="button">الأقل إلى الأعلى</button>
+          <button id="sortOrderBtn" class="sort-btn" type="button">ترتيب المقياس</button>
+        </div>
+      </div>
+      <div id="covenantsGrid" class="covenants-grid"></div>
+    </section>
+
+    <section class="feedback-card animate-in delay-3">
+      <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
+      <p>يساعدنا تقييمك السريع بعد الاطلاع على نتائجك في قياس دقّة المقياس وتحسينه باستمرار.</p>
+      <iframe
+        id="feedbackEmbed"
+        data-tally-src="https://tally.so/embed/9NdGjX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="260"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="تقييم دقّة النتيجة"></iframe>
+    </section>
+
+    <div class="actions-bar">
+      <button class="btn btn-primary" onclick="window.print()">طباعة أو حفظ النتيجة PDF</button>
+      <a class="btn btn-secondary" href="https://tally.so/r/Nq6bBb">إعادة تعبئة المقياس</a>
+    </div>
+
+    <p class="footer-note">
+      تُحسب الدرجات من إجاباتك وفق معادلات مقياس العهود التسعة (من 1 إلى 10 لكل عهد).
+    </p>
+  </div>
+
+  <script>
+    const HIGH_CUTOFF = 8.0;
+    const MID_CUTOFF = 5.0;
+
+    const COVENANTS = [
+      {
+        order: 1,
+        key: 'p1',
+        alias: 'purposeful',
+        ar: 'حاضر المقصد',
+        en: 'Purposeful',
+        motto: 'قاطع نفسك بسؤال ساذج وأعلن جوابه',
+        highDesc: 'تستحضر مقصدك قبل الفعل وأثناءه، وترى الخيط الجامع لاختياراتك على المدى البعيد، ولا تبتلع ضوضاء التفاصيل المعنى الأسمى الذي تتحرّك لأجله.',
+        growthDesc: 'تميل أحيانًا للانشغال بالتفاصيل اليومية أو الاستجابة لضغط اللحظة دون ربط خطواتك باتجاه واضح ومقصد أعلى يجمعها.',
+        action: 'في أهم قراراتك ومواقفك هذا الأسبوع، قاطع نفسك بسؤال مباشر وواضح: ما حقيقة مقصدي من هذا الفعل، وكيف يصبّ في مقصد أعلى منه؟'
+      },
+      {
+        order: 2,
+        key: 'p2',
+        alias: 'present',
+        ar: 'واعي الذهن',
+        en: 'Present',
+        motto: 'تعا لهون… هلق',
+        highDesc: 'تعيش اللحظة بوعي وحضور حقيقي، وتفهم سلوكك قبل تكراره تلقائيًا، وتلقي السمع بإنصات عميق وتمنح مساحة للفهم قبل إطلاق الأحكام.',
+        growthDesc: 'ينسحب وعيك أحيانًا عن اللحظة بتكوين الرأي مسبقًا أو الانشغال بتحضير الرد أثناء الحوار، بدل الإنصات الصادق لمن أمامك.',
+        action: 'ربِّ صوتًا داخليًا يعيدك فورًا إلى اللحظة الحالية، وفي حواراتك القادمة أنصت كاملًا دون تجهيز الرد قبل أن ينهي المتكلّم فكرته.'
+      },
+      {
+        order: 3,
+        key: 'p3',
+        alias: 'practical',
+        ar: 'عملي التفكير',
+        en: 'Practical',
+        motto: 'اذهب وارتدِ حذاءً أوسع',
+        highDesc: 'تغادر مقاعد التحليل الزائد والتشخيص النظري إلى ساحة العمل، وتركّز على الخطوة العملية التالية والنتائج الملموسة بمرونة عند تغيّر الظروف.',
+        growthDesc: 'تغرق أحيانًا في التفسير أو التمسّك بخطة محكمة أو فكرة جميلة دون ترجمتها إلى خطوة واقعية بسيطة وقابلة للتنفيذ.',
+        action: 'عند أي مشكلة تواجهك اليوم، انتقل من سؤال لماذا حدث هذا إلى سؤال ما الأداة أو الخطوة العملية البسيطة التي أبدأ بها خلال أربع وعشرين ساعة؟'
+      },
+      {
+        order: 4,
+        key: 'p4',
+        alias: 'proactive',
+        ar: 'جريء المبادرة',
+        en: 'Proactive',
+        motto: 'تحرّك كأنّك قائد الخائفين والكسالى',
+        highDesc: 'تتحرّر من انتظار الإذن والآخرين، وتنتقل من التلقّي إلى الإحداث، فتشعر بالمسؤولية وتبادر بالحلول والمساعدة وتكسر حاجز التردّد.',
+        growthDesc: 'تقف أحيانًا في خانة التلقّي أو الترقّب، وتفضّل الانتظار لترى كيف تسير الأمور أو تحتاج إلى دفعة خارجية قبل التحرّك.',
+        action: 'ارتقِ درجة في سلّم المبادرة هذا الأسبوع: اختر فجوة أو حاجة حولك وابدأ فيها الخطوة الأولى من تلقاء نفسك دون انتظار تكليف أو مبادرة غيرك.'
+      },
+      {
+        order: 5,
+        key: 'p5',
+        alias: 'patient',
+        ar: 'طويل النفس',
+        en: 'Patient',
+        motto: 'لا تنتصر اليوم، انتصر يومًا ما',
+        highDesc: 'تحتمل المسافة بين الإرادة والنوال دون استعجال، وتضبط انفعالك قبل الغضب، وتثبت على المسار التدريجي وتجرّب طرقًا أخرى بدل تغيير الهدف.',
+        growthDesc: 'تضغط عليك ثقافة السرعة وبطء التغيير، فيضعف تحمّلك لتأخّر النتائج، وقد تميل لتغيير المسار سريعًا أو تضيق ببطء التقدّم.',
+        action: 'درّب نفسك على احتمال المسافة: اختر هدفًا واحدًا والتزم بالسعي فيه ثلاثين يومًا كاملة دون تغيير الاتجاه حتى لو تأخّرت النتائج.'
+      },
+      {
+        order: 6,
+        key: 'p6',
+        alias: 'playful',
+        ar: 'مرح الروح',
+        en: 'Playful',
+        motto: 'لا تدع وهم جلالتك يسلب متعة حياتك',
+        highDesc: 'تكسر صلابة النفس والجدية المرهقة بخفّة وتواضع، وتجمع بين تحمّل المسؤولية ولطف المعاشرة وروح التجربة والاستمتاع المتوازن دون شعور بالذنب.',
+        growthDesc: 'تميل أحيانًا إلى أخذ الأمور ونفسك بجدية مفرطة تزيد ثقل المسؤولية، وتضيّق مساحتك للمرونة والتجربة وروح الطفولة المبدعة.',
+        action: 'خفّف قبضة الجدية الزائدة عن يومك، واترك في خططك وحواراتك مساحة للابتسامة والتجربة واللعب غير المشروط بالإنجاز.'
+      },
+      {
+        order: 7,
+        key: 'p7',
+        alias: 'prosocial',
+        ar: 'حسن المعشر',
+        en: 'Pro-Social',
+        motto: 'وجه طلق ولسان ليّن',
+        highDesc: 'تحفظ للعلاقات قيمتها حتى عند الخلاف، وتهتم بالناس بإخلاص وتعبّر عن رأيك بهدوء دون تجريح، وتجمع بين لين الطبع وحسن الظن والقدرة على إسناد غيرك.',
+        growthDesc: 'قد يغلبك الحذر الزائد مع الناس الجدد أو يقلّ انتباهك لمشاعر الآخرين حين ينفد صبرك، مما يضع مسافة بينك وبين محيطك.',
+        action: 'عند أي خلاف أو لحظة ضيق، توقّف عشر ثوانٍ واجعل معيارك كفّ الأذى ولين اللسان، وبادر بخطوة صغيرة تعزّز الثقة مع من حولك.'
+      },
+      {
+        order: 8,
+        key: 'p8',
+        alias: 'powerful',
+        ar: 'قويّ الهويّة',
+        en: 'Powerful',
+        motto: 'بزوال الفرق يزول الحب، ثم تزول الدنيا',
+        highDesc: 'تمتلك داخلًا تعرفه ومرجعًا تزن به، تضع حدودًا واضحة وتعبّر عمّا تؤمن به حتى تحت الضغط، تحفظ هويّتك دون عزلة أو ذوبان في السائد.',
+        growthDesc: 'تتأثر قراراتك أحيانًا برأي الآخرين أو ضغط الجماعة أكثر مما تريد، فتحتاج إلى طاقة داخلية أكبر لحماية خياراتك وحدودك.',
+        action: 'تدرّب هذا الأسبوع في موقف واحد تشعر فيه بضغط المحيط على الثبات على خيارك أو التعبير عن قناعتك بهدوء دون مسايرة خوفًا من الاختلاف.'
+      },
+      {
+        order: 9,
+        key: 'p9',
+        alias: 'pious',
+        ar: 'تقي النفس',
+        en: 'Pious',
+        motto: 'إن الذي خلق الظلام يراك',
+        highDesc: 'منتهى العهود: تستحضر البُعد الغيبي والمعنى الروحي في قراراتك، ولا تختزل قيمتك فيما تملك، فتسمو قيمك فوق منافعها العاجلة وتجد في المعنى طمأنينة حقيقية.',
+        growthDesc: 'يغيب البُعد المعنوي أحيانًا عن قراراتك اليومية، أو يأخذ الحساب المادي والنتيجة القريبة تأثيرًا أكبر مما تودّ في اختياراتك.',
+        action: 'قبل قرار مهم هذا الأسبوع، توقّف دقيقة واحدة واسأل نفسك: ما المعنى والقيمة التي تحكم هذا الاختيار بعيدًا عن الحساب المادي السريع؟'
+      }
+    ];
+
+    const SAMPLE = {
+      p1: 8.4, p2: 6.2, p3: 7.4, p4: 8.0, p5: 6.0, p6: 6.4, p7: 7.8, p8: 4.6, p9: 8.6, overall: 7.04
+    };
+
+    const params = new URLSearchParams(window.location.search);
+
+    function parseNum(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const cleaned = String(val).replace(/[^\d.\-]/g, '');
+      if (!cleaned) return null;
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : null;
+    }
+
+    let hasAnyParam = false;
+    const scores = COVENANTS.map((item) => {
+      const raw = params.get(item.key) ?? params.get(item.alias);
+      const parsed = parseNum(raw);
+      if (parsed !== null) hasAnyParam = true;
+      return { ...item, score: parsed };
+    });
+
+    if (!hasAnyParam) {
+      document.getElementById('demoBanner').style.display = 'block';
+      scores.forEach((item) => {
+        item.score = SAMPLE[item.key];
+      });
+    } else {
+      scores.forEach((item) => {
+        if (item.score === null) item.score = 0;
+      });
+    }
+
+    const rawOverall = parseNum(params.get('overall') ?? params.get('Overall'));
+    const overall = rawOverall !== null
+      ? rawOverall
+      : (hasAnyParam
+          ? scores.reduce((acc, s) => acc + s.score, 0) / scores.length
+          : SAMPLE.overall);
+
+    function fmt1(n) {
+      return n.toFixed(1);
+    }
+
+    function getTierInfo(score) {
+      if (score >= HIGH_CUTOFF) {
+        return {
+          label: 'نقطة قوّة بارزة',
+          cls: 'tier-high',
+          color: '#14532d',
+          summary: 'تُظهر إجاباتك حضورًا راسخًا ومتوازنًا في معظم العهود التسعة. ركّز على توسيع أثرك ومشاركة نقاط قوّتك مع من حولك.'
+        };
+      }
+      if (score >= MID_CUTOFF) {
+        return {
+          label: 'مستوى متوازن نامٍ',
+          cls: 'tier-mid',
+          color: '#0f766e',
+          summary: 'لديك قاعدة جيّدة في عدد من العهود مع مساحة واضحة للنمو. اختيار عهد واحد للتركيز عليه يصنع فارقًا سريعًا.'
+        };
+      }
+      return {
+        label: 'مجال يحتاج تركيزًا',
+        cls: 'tier-low',
+        color: '#b45309',
+        summary: 'تمثّل هذه المرحلة بداية واعية لبناء عاداتك اليومية. ابدأ بخطوة عملية واحدة من العهد الأقل درجة لديك اليوم.'
+      };
+    }
+
+    // Overall gauge ring + count-up animation
+    const overallTierInfo = getTierInfo(overall);
+    const overallTierEl = document.getElementById('overallTier');
+    overallTierEl.textContent = overallTierInfo.label;
+    overallTierEl.className = `tier-badge ${overallTierInfo.cls}`;
+    document.getElementById('overallSummary').textContent = overallTierInfo.summary;
+
+    const ringEl = document.getElementById('ringProgress');
+    const circumference = 2 * Math.PI * 46;
+    ringEl.style.stroke = overallTierInfo.color;
+
+    const overallNumEl = document.getElementById('overallNumber');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      overallNumEl.textContent = overall.toFixed(2);
+      ringEl.style.strokeDashoffset = circumference * (1 - overall / 10);
+    } else {
+      requestAnimationFrame(() => {
+        ringEl.style.strokeDashoffset = circumference * (1 - overall / 10);
+      });
+      const startTime = performance.now();
+      const duration = 850;
+      function animateScore(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        overallNumEl.textContent = (overall * eased).toFixed(2);
+        if (t < 1) requestAnimationFrame(animateScore);
+        else overallNumEl.textContent = overall.toFixed(2);
+      }
+      requestAnimationFrame(animateScore);
+    }
+
+    const sortedDesc = [...scores].sort((a, b) => b.score - a.score || a.order - b.order);
+    const sortedAsc = [...scores].sort((a, b) => a.score - b.score || a.order - b.order);
+    const rankMap = new Map(sortedDesc.map((s, idx) => [s.key, idx + 1]));
+
+    document.getElementById('topStrengths').textContent =
+      sortedDesc.slice(0, 2).map((s) => `${s.ar} (${fmt1(s.score)})`).join('، ');
+    document.getElementById('growthAreas').textContent =
+      sortedAsc.slice(0, 2).map((s) => `${s.ar} (${fmt1(s.score)})`).join('، ');
+
+    const grid = document.getElementById('covenantsGrid');
+
+    function renderCards(mode) {
+      let list = scores;
+      if (mode === 'high') list = sortedDesc;
+      else if (mode === 'low') list = sortedAsc;
+      grid.innerHTML = '';
+      list.forEach((item, idx) => {
+        const pct = (item.score / 10) * 100;
+        const tier = getTierInfo(item.score);
+        const isHigh = item.score >= HIGH_CUTOFF;
+        const rank = rankMap.get(item.key);
+
+        const card = document.createElement('article');
+        card.className = `covenant-card animate-in${rank === 1 ? ' is-top' : ''}`;
+        card.style.animationDelay = `${idx * 0.045}s`;
+
+        const descText = isHigh ? item.highDesc : item.growthDesc;
+        const footerBlock = isHigh
+          ? `
+            <div class="card-footer-box">
+              <span class="card-footer-title">من الكتاب: شعار العهد</span>
+              <span>${item.motto}</span>
+            </div>
+          `
+          : `
+            <div class="card-footer-box">
+              <span class="card-footer-title">خطوة التطوير المقترحة</span>
+              <span>${item.action}</span>
+            </div>
+          `;
+
+        const rankBadge = rank === 1 ? '<span class="rank-tag">الأعلى</span>' : '';
+
+        card.innerHTML = `
+          <div class="covenant-head">
+            <div class="covenant-titles">
+              <div class="title-row">
+                <div class="covenant-ar">${item.ar}</div>
+                ${rankBadge}
+              </div>
+              <span class="covenant-en" dir="ltr">${item.en}</span>
+            </div>
+            <div class="score-pill ${tier.cls}">${fmt1(item.score)} / 10</div>
+          </div>
+          <div class="progress-group">
+            <div class="bar-track">
+              <div class="bar-fill" data-target="${pct}%" style="background: ${tier.color};"></div>
+            </div>
+            <span class="status-line" style="color: ${tier.color};">
+              <span class="status-dot" style="background: ${tier.color};"></span>
+              <span>${tier.label}</span>
+            </span>
+          </div>
+          <p class="covenant-desc">${descText}</p>
+          ${footerBlock}
+        `;
+        grid.appendChild(card);
+      });
+
+      requestAnimationFrame(() => {
+        grid.querySelectorAll('.bar-fill').forEach((bar) => {
+          bar.style.width = bar.dataset.target;
+        });
+      });
+    }
+
+    // Default to High -> Low sorting
+    renderCards('high');
+
+    const sortButtons = [
+      { el: document.getElementById('sortHighBtn'), mode: 'high' },
+      { el: document.getElementById('sortLowBtn'), mode: 'low' },
+      { el: document.getElementById('sortOrderBtn'), mode: 'order' }
+    ];
+
+    sortButtons.forEach(({ el, mode }) => {
+      el.addEventListener('click', () => {
+        sortButtons.forEach((b) => b.el.classList.toggle('active', b.el === el));
+        renderCards(mode);
+      });
+    });
+
+    const embedEl = document.getElementById('feedbackEmbed');
+    const fbParams = new URLSearchParams({
+      alignLeft: '1',
+      hideTitle: '1',
+      transparentBackground: '1',
+      dynamicHeight: '1',
+      overall: overall.toFixed(2)
+    });
+    scores.forEach((s) => fbParams.set(s.key, s.score.toFixed(1)));
+    embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
+
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    if (typeof Chart !== 'undefined') {
+      new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: scores.map((s) => s.ar),
+          datasets: [{
+            label: 'الدرجة من 10',
+            data: scores.map((s) => Number(s.score.toFixed(1))),
+            fill: true,
+            backgroundColor: 'rgba(20, 83, 45, 0.15)',
+            borderColor: '#14532d',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#14532d',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 4.5,
+            pointHoverRadius: 6.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: {
+            duration: 900,
+            easing: 'easeOutQuart'
+          },
+          layout: {
+            padding: { top: 10, bottom: 10, left: 26, right: 26 }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: {
+                stepSize: 2,
+                backdropColor: 'transparent',
+                color: '#6b7280',
+                font: { family: 'Inter', size: 11 }
+              },
+              grid: { color: '#e5e7eb' },
+              angleLines: { color: '#d1d5db' },
+              pointLabels: {
+                padding: 10,
+                color: '#111827',
+                font: { family: 'IBM Plex Sans Arabic', size: 13, weight: '700' }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              textDirection: 'rtl',
+              callbacks: {
+                label: (c) => ` ${c.parsed.r} / 10`
+              }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
