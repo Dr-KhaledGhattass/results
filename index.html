@@ -41,6 +41,11 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
       background:
@@ -256,6 +261,8 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .overall-card {
@@ -400,6 +407,8 @@
     .chart-card {
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .card-title {
@@ -419,7 +428,13 @@
       position: relative;
       height: 345px;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       margin: auto 0;
+    }
+
+    .chart-wrap canvas {
+      max-width: 100% !important;
     }
 
     .section-header {
@@ -697,8 +712,108 @@
       font-size: 0.81rem;
     }
 
+    @media (max-width: 600px) {
+      html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+        padding: 14px 10px 44px;
+      }
+      .hero-banner {
+        padding: 20px 16px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      .hero-brand {
+        gap: 12px;
+      }
+      .logo-frame {
+        width: 60px;
+        height: 60px;
+      }
+      .hero-title {
+        font-size: 1.42rem;
+      }
+      .hero-subtitle {
+        font-size: 0.9rem;
+      }
+      .book-tag {
+        width: 100%;
+        padding: 8px 12px;
+      }
+      .card {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .chart-card {
+        padding: 18px 10px;
+      }
+      .chart-card .card-title,
+      .chart-card .card-sub {
+        padding-inline: 6px;
+      }
+      .chart-wrap {
+        height: 335px;
+      }
+      .score-hero-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .score-summary-col {
+        align-items: center;
+      }
+      .ring-wrap,
+      .ring-svg {
+        width: 122px;
+        height: 122px;
+      }
+      .overall-number {
+        font-size: 1.85rem;
+      }
+      .overall-note {
+        font-size: 0.94rem;
+      }
+      .sort-toggle {
+        width: 100%;
+      }
+      .sort-btn {
+        flex: 1;
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+      .covenant-card {
+        padding: 18px 16px;
+      }
+      .covenant-ar {
+        font-size: 1.14rem;
+      }
+      .covenant-en {
+        font-size: 0.75rem;
+      }
+      .score-pill {
+        font-size: 1rem;
+        padding: 6px 11px;
+      }
+      .covenant-desc {
+        font-size: 0.94rem;
+      }
+      .card-footer-box {
+        font-size: 0.88rem;
+      }
+    }
+
     @media print {
-      body {
+      html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
         background: #ffffff;
         padding: 0;
       }
@@ -1137,12 +1252,15 @@
     scores.forEach((s) => fbParams.set(s.key, s.score.toFixed(1)));
     embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
 
+    const isMobile = window.innerWidth < 560;
+    const radarLabels = scores.map((s) => (isMobile ? s.ar.split(' ') : s.ar));
+
     const ctx = document.getElementById('radarChart').getContext('2d');
     if (typeof Chart !== 'undefined') {
       new Chart(ctx, {
         type: 'radar',
         data: {
-          labels: scores.map((s) => s.ar),
+          labels: radarLabels,
           datasets: [{
             label: 'الدرجة من 10',
             data: scores.map((s) => Number(s.score.toFixed(1))),
@@ -1153,7 +1271,7 @@
             pointBackgroundColor: '#14532d',
             pointBorderColor: '#ffffff',
             pointBorderWidth: 2,
-            pointRadius: 4.5,
+            pointRadius: isMobile ? 4 : 4.5,
             pointHoverRadius: 6.5
           }]
         },
@@ -1165,7 +1283,9 @@
             easing: 'easeOutQuart'
           },
           layout: {
-            padding: { top: 10, bottom: 10, left: 26, right: 26 }
+            padding: isMobile
+              ? { top: 8, bottom: 14, left: 10, right: 10 }
+              : { top: 10, bottom: 10, left: 26, right: 26 }
           },
           scales: {
             r: {
@@ -1175,14 +1295,14 @@
                 stepSize: 2,
                 backdropColor: 'transparent',
                 color: '#6b7280',
-                font: { family: 'Inter', size: 11 }
+                font: { family: 'Inter', size: isMobile ? 10 : 11 }
               },
               grid: { color: '#e5e7eb' },
               angleLines: { color: '#d1d5db' },
               pointLabels: {
-                padding: 10,
+                padding: isMobile ? 4 : 10,
                 color: '#111827',
-                font: { family: 'IBM Plex Sans Arabic', size: 13, weight: '700' }
+                font: { family: 'IBM Plex Sans Arabic', size: isMobile ? 11 : 13, weight: '700' }
               }
             }
           },
