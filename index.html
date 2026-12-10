@@ -1131,6 +1131,9 @@
       dynamicHeight: '1',
       overall: overall.toFixed(2)
     });
+    if (params.get('sid')) {
+      fbParams.set('sid', params.get('sid'));
+    }
     scores.forEach((s) => fbParams.set(s.key, s.score.toFixed(1)));
     embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
 
