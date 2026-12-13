@@ -452,6 +452,17 @@
       color: var(--text);
     }
 
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     .sort-toggle {
       display: inline-flex;
       background: #e9ece6;
@@ -654,6 +665,12 @@
       box-shadow: 0 10px 28px rgba(13, 58, 32, 0.07);
       margin-bottom: 28px;
       scroll-margin-top: 18px;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .feedback-card.feedback-highlight {
+      box-shadow: 0 0 0 4px rgba(20, 83, 45, 0.18), 0 14px 34px rgba(13, 58, 32, 0.14);
+      border-color: var(--green-800);
     }
 
     .feedback-top-row {
@@ -694,61 +711,110 @@
       margin-bottom: 12px;
     }
 
-    .floating-feedback-nudge {
+    .feedback-popup {
       position: fixed;
       bottom: 18px;
       left: 50%;
-      transform: translateX(-50%) translateY(120px);
-      z-index: 50;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: max-content;
-      max-width: calc(100vw - 24px);
-      white-space: nowrap;
-      background: var(--green-900);
-      color: #ffffff;
-      padding: 10px 14px 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(8, 36, 20, 0.28);
-      border: 1px solid rgba(184, 145, 70, 0.45);
-      font-size: 0.86rem;
-      font-weight: 600;
+      transform: translateX(-50%) translateY(150px);
+      z-index: 60;
+      width: min(440px, calc(100vw - 24px));
+      background: #ffffff;
+      border: 1.5px solid rgba(20, 83, 45, 0.22);
+      border-top: 3.5px solid var(--green-800);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 42px rgba(8, 36, 20, 0.18);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
-    .floating-feedback-nudge.visible {
+    .feedback-popup.visible {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
       pointer-events: auto;
     }
 
-    .nudge-go-btn {
-      appearance: none;
-      border: none;
-      background: var(--gold);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
+    .popup-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .nudge-close-btn {
+    .popup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .popup-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-800);
+      display: inline-block;
+    }
+
+    .popup-close-btn {
       appearance: none;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 1.05rem;
+      color: var(--muted);
+      font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
-      padding: 2px 4px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .popup-close-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .popup-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .popup-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .popup-cta-btn {
+      appearance: none;
+      border: none;
+      background: var(--green-800);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.22);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .popup-cta-btn:hover {
+      background: var(--green-700);
+      transform: translateY(-1px);
     }
 
     .actions-bar {
@@ -898,10 +964,23 @@
       .feedback-card h2 {
         font-size: 1.06rem;
       }
-      .floating-feedback-nudge {
-        font-size: 0.8rem;
-        padding: 9px 12px;
-        gap: 8px;
+      .feedback-popup {
+        bottom: 14px;
+        padding: 13px 14px;
+        border-radius: 16px;
+      }
+      .popup-body {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .popup-text {
+        font-size: 0.86rem;
+      }
+      .popup-cta-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 14px;
       }
     }
 
@@ -919,7 +998,7 @@
         opacity: 1 !important;
         animation: none !important;
       }
-      .actions-bar, .demo-banner, .feedback-card, .sort-toggle, .floating-feedback-nudge {
+      .actions-bar, .demo-banner, .feedback-card, .sort-toggle, .feedback-popup {
         display: none !important;
       }
       .card, .covenant-card, .hero-banner {
@@ -1002,7 +1081,10 @@
 
     <section class="animate-in delay-2">
       <div class="section-header">
-        <h2>تفاصيل كل عهد وخطوة التطوير المقترحة</h2>
+        <div class="section-title-group">
+          <h2>تفاصيل كل عهد وخطوة التطوير المقترحة</h2>
+          <p class="section-sub">اقرأ تفاصيل عهودك أدناه، وفي نهاية الصفحة قيّم دقّة النتيجة.</p>
+        </div>
         <div class="sort-toggle" role="group" aria-label="ترتيب البطاقات">
           <button id="sortHighBtn" class="sort-btn active" type="button">الأعلى إلى الأقل</button>
           <button id="sortLowBtn" class="sort-btn" type="button">الأقل إلى الأعلى</button>
@@ -1016,7 +1098,7 @@
       <div class="feedback-top-row">
         <span class="feedback-badge">
           <span class="gold-dot"></span>
-          <span>خطوة أخيرة • 10 ثوانٍ</span>
+          <span>خطوة أخيرة</span>
         </span>
       </div>
       <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
@@ -1041,6 +1123,20 @@
       تُحسب الدرجات من إجاباتك وفق معادلات مقياس العهود التسعة (من 1 إلى 10 لكل عهد).
     </p>
   </div>
+
+  <aside id="feedbackPopup" class="feedback-popup" role="dialog" aria-label="تذكير بتقييم النتيجة">
+    <div class="popup-top-row">
+      <span class="popup-badge">
+        <span class="popup-badge-dot"></span>
+        <span>خطوة أخيرة</span>
+      </span>
+      <button id="popupCloseBtn" class="popup-close-btn" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div class="popup-body">
+      <p class="popup-text">بعد قراءة تفاصيل عهودك، إلى أي مدى تصفك هذه النتيجة؟</p>
+      <button id="popupGoBtn" class="popup-cta-btn" type="button">قيّم النتيجة الآن ↓</button>
+    </div>
+  </aside>
 
   <script>
     const HIGH_CUTOFF = 8.0;
@@ -1356,6 +1452,76 @@
     embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
     if (typeof Tally !== 'undefined' && Tally.loadEmbeds) {
       Tally.loadEmbeds();
+    }
+
+    // Gentle bottom slide-up popup: triggers at 30s OR when reaching the 3rd card
+    const feedbackSection = document.getElementById('feedbackSection');
+    const feedbackPopup = document.getElementById('feedbackPopup');
+    let feedbackSubmitted = false;
+    let popupDismissed = false;
+    let reachedFeedback = false;
+    let popupShown = false;
+
+    function showFeedbackPopup() {
+      if (popupShown || popupDismissed || feedbackSubmitted || reachedFeedback) return;
+      popupShown = true;
+      feedbackPopup.classList.add('visible');
+    }
+
+    function hideFeedbackPopup(permanent) {
+      feedbackPopup.classList.remove('visible');
+      if (permanent) popupDismissed = true;
+    }
+
+    window.addEventListener('message', (e) => {
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data && data.event === 'Tally.FormSubmitted') {
+          feedbackSubmitted = true;
+          hideFeedbackPopup(true);
+        }
+      } catch (_) {}
+    });
+
+    document.getElementById('popupCloseBtn').addEventListener('click', () => {
+      hideFeedbackPopup(true);
+    });
+
+    document.getElementById('popupGoBtn').addEventListener('click', () => {
+      hideFeedbackPopup(true);
+      feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      feedbackSection.classList.add('feedback-highlight');
+      setTimeout(() => feedbackSection.classList.remove('feedback-highlight'), 1800);
+    });
+
+    // Trigger 1: 30 seconds on page
+    setTimeout(showFeedbackPopup, 30000);
+
+    // Trigger 2: reaching the 3rd card + auto-hide when feedback section is visible
+    if ('IntersectionObserver' in window) {
+      const fbObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          reachedFeedback = true;
+          hideFeedbackPopup(false);
+        }
+      }, { threshold: 0.15 });
+      if (feedbackSection) fbObs.observe(feedbackSection);
+
+      let thirdCardObs = null;
+      function observeThirdCard() {
+        if (thirdCardObs) thirdCardObs.disconnect();
+        const thirdCard = grid.children[2];
+        if (!thirdCard || popupShown || popupDismissed || reachedFeedback) return;
+        thirdCardObs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            showFeedbackPopup();
+            thirdCardObs.disconnect();
+          }
+        }, { threshold: 0.35 });
+        thirdCardObs.observe(thirdCard);
+      }
+      observeThirdCard();
+      sortButtons.forEach(({ el }) => el.addEventListener('click', observeThirdCard));
     }
 
     const isMobile = window.innerWidth < 560;
