@@ -645,16 +645,44 @@
     }
 
     .feedback-card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
+      position: relative;
+      background: linear-gradient(180deg, #f3f8f4 0%, #ffffff 38%);
+      border: 1.5px solid rgba(20, 83, 45, 0.22);
+      border-top: 4px solid var(--green-800);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+      padding: 22px 24px 18px;
+      box-shadow: 0 10px 28px rgba(13, 58, 32, 0.07);
+      margin-bottom: 28px;
+      scroll-margin-top: 18px;
+    }
+
+    .feedback-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .feedback-badge .gold-dot {
+      background: var(--green-800);
     }
 
     .feedback-card h2 {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
@@ -662,8 +690,65 @@
 
     .feedback-card p {
       font-size: 0.89rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .floating-feedback-nudge {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      background: var(--green-900);
+      color: #ffffff;
+      padding: 10px 14px 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(8, 36, 20, 0.28);
+      border: 1px solid rgba(184, 145, 70, 0.45);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .floating-feedback-nudge.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nudge-go-btn {
+      appearance: none;
+      border: none;
+      background: var(--gold);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nudge-close-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
     }
 
     .actions-bar {
@@ -805,6 +890,19 @@
       .card-footer-box {
         font-size: 0.88rem;
       }
+      .feedback-card {
+        padding: 18px 14px 14px;
+        border-radius: 16px;
+        margin-bottom: 22px;
+      }
+      .feedback-card h2 {
+        font-size: 1.06rem;
+      }
+      .floating-feedback-nudge {
+        font-size: 0.8rem;
+        padding: 9px 12px;
+        gap: 8px;
+      }
     }
 
     @media print {
@@ -821,7 +919,7 @@
         opacity: 1 !important;
         animation: none !important;
       }
-      .actions-bar, .demo-banner, .feedback-card, .sort-toggle {
+      .actions-bar, .demo-banner, .feedback-card, .sort-toggle, .floating-feedback-nudge {
         display: none !important;
       }
       .card, .covenant-card, .hero-banner {
@@ -902,7 +1000,27 @@
       </div>
     </section>
 
-    <section class="animate-in delay-2">
+    <section id="feedbackSection" class="feedback-card animate-in delay-2">
+      <div class="feedback-top-row">
+        <span class="feedback-badge">
+          <span class="gold-dot"></span>
+          <span>خطوة أخيرة • 10 ثوانٍ</span>
+        </span>
+      </div>
+      <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
+      <p>بناءً على معدّلك العام وتوازن العهود التسعة أعلاه، يساعدنا تقييمك السريع في قياس دقّة المقياس وتطويره.</p>
+      <iframe
+        id="feedbackEmbed"
+        data-tally-src="https://tally.so/embed/9NdGjX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        width="100%"
+        height="260"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="تقييم دقّة النتيجة"></iframe>
+    </section>
+
+    <section class="animate-in delay-3">
       <div class="section-header">
         <h2>تفاصيل كل عهد وخطوة التطوير المقترحة</h2>
         <div class="sort-toggle" role="group" aria-label="ترتيب البطاقات">
@@ -914,21 +1032,6 @@
       <div id="covenantsGrid" class="covenants-grid"></div>
     </section>
 
-    <section class="feedback-card animate-in delay-3">
-      <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
-      <p>يساعدنا تقييمك السريع بعد الاطلاع على نتائجك في قياس دقّة المقياس وتحسينه باستمرار.</p>
-      <iframe
-        id="feedbackEmbed"
-        data-tally-src="https://tally.so/embed/9NdGjX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        loading="lazy"
-        width="100%"
-        height="260"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="تقييم دقّة النتيجة"></iframe>
-    </section>
-
     <div class="actions-bar">
       <button class="btn btn-primary" onclick="window.print()">طباعة أو حفظ النتيجة PDF</button>
       <a class="btn btn-secondary" href="https://tally.so/r/Nq6bBb">إعادة تعبئة المقياس</a>
@@ -937,6 +1040,12 @@
     <p class="footer-note">
       تُحسب الدرجات من إجاباتك وفق معادلات مقياس العهود التسعة (من 1 إلى 10 لكل عهد).
     </p>
+  </div>
+
+  <div id="floatingNudge" class="floating-feedback-nudge" role="region" aria-label="تذكير بتقييم النتيجة">
+    <span>هل تصفك هذه النتيجة؟</span>
+    <button id="nudgeGoBtn" class="nudge-go-btn" type="button">قيّم دقّتها (10 ثوانٍ)</button>
+    <button id="nudgeCloseBtn" class="nudge-close-btn" type="button" aria-label="إغلاق">×</button>
   </div>
 
   <script>
@@ -1251,6 +1360,47 @@
     }
     scores.forEach((s) => fbParams.set(s.key, s.score.toFixed(1)));
     embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
+    if (typeof Tally !== 'undefined' && Tally.loadEmbeds) {
+      Tally.loadEmbeds();
+    }
+
+    // Floating nudge only appears if user scrolls past feedback box without submitting
+    const feedbackSection = document.getElementById('feedbackSection');
+    const floatingNudge = document.getElementById('floatingNudge');
+    let feedbackSubmitted = false;
+    let nudgeDismissed = false;
+
+    window.addEventListener('message', (e) => {
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data && data.event === 'Tally.FormSubmitted') {
+          feedbackSubmitted = true;
+          floatingNudge.classList.remove('visible');
+        }
+      } catch (_) {}
+    });
+
+    document.getElementById('nudgeGoBtn').addEventListener('click', () => {
+      feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('nudgeCloseBtn').addEventListener('click', () => {
+      nudgeDismissed = true;
+      floatingNudge.classList.remove('visible');
+    });
+
+    if ('IntersectionObserver' in window && feedbackSection) {
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        const scrolledPast = entry.boundingClientRect.bottom < 0;
+        if (!feedbackSubmitted && !nudgeDismissed && scrolledPast) {
+          floatingNudge.classList.add('visible');
+        } else {
+          floatingNudge.classList.remove('visible');
+        }
+      }, { threshold: 0 });
+      obs.observe(feedbackSection);
+    }
 
     const isMobile = window.innerWidth < 560;
     const radarLabels = scores.map((s) => (isMobile ? s.ar.split(' ') : s.ar));
