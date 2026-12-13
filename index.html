@@ -42,7 +42,7 @@
     }
 
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -713,10 +713,10 @@
 
     .feedback-popup {
       position: fixed;
-      bottom: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(150px);
-      z-index: 60;
+      transform: translate3d(-50%, 160px, 0);
+      z-index: 9999;
       width: min(440px, calc(100vw - 24px));
       background: #ffffff;
       border: 1.5px solid rgba(20, 83, 45, 0.22);
@@ -726,11 +726,12 @@
       box-shadow: 0 18px 42px rgba(8, 36, 20, 0.18);
       opacity: 0;
       pointer-events: none;
+      will-change: transform, opacity;
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
     .feedback-popup.visible {
-      transform: translateX(-50%) translateY(0);
+      transform: translate3d(-50%, 0, 0);
       opacity: 1;
       pointer-events: auto;
     }
@@ -865,7 +866,7 @@
 
     @media (max-width: 600px) {
       html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -986,7 +987,7 @@
 
     @media print {
       html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -1459,18 +1460,38 @@
     const feedbackPopup = document.getElementById('feedbackPopup');
     let feedbackSubmitted = false;
     let popupDismissed = false;
-    let reachedFeedback = false;
-    let popupShown = false;
+    let popupTriggered = false;
 
-    function showFeedbackPopup() {
-      if (popupShown || popupDismissed || feedbackSubmitted || reachedFeedback) return;
-      popupShown = true;
-      feedbackPopup.classList.add('visible');
+    function isFeedbackInView() {
+      if (!feedbackSection) return false;
+      const r = feedbackSection.getBoundingClientRect();
+      return r.top < window.innerHeight - 60 && r.bottom > 40;
     }
 
-    function hideFeedbackPopup(permanent) {
-      feedbackPopup.classList.remove('visible');
-      if (permanent) popupDismissed = true;
+    function syncPopupVisibility() {
+      if (popupDismissed || feedbackSubmitted || !popupTriggered || isFeedbackInView()) {
+        feedbackPopup.classList.remove('visible');
+      } else {
+        feedbackPopup.classList.add('visible');
+      }
+    }
+
+    function triggerFeedbackPopup() {
+      if (popupDismissed || feedbackSubmitted) return;
+      popupTriggered = true;
+      syncPopupVisibility();
+    }
+
+    function checkThirdCardOnScroll() {
+      if (popupDismissed || feedbackSubmitted) return;
+      const thirdCard = grid.children[2];
+      if (!popupTriggered && thirdCard) {
+        const rect = thirdCard.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.88 && rect.bottom > 0) {
+          popupTriggered = true;
+        }
+      }
+      syncPopupVisibility();
     }
 
     window.addEventListener('message', (e) => {
@@ -1478,50 +1499,40 @@
         const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
         if (data && data.event === 'Tally.FormSubmitted') {
           feedbackSubmitted = true;
-          hideFeedbackPopup(true);
+          popupDismissed = true;
+          syncPopupVisibility();
         }
       } catch (_) {}
     });
 
     document.getElementById('popupCloseBtn').addEventListener('click', () => {
-      hideFeedbackPopup(true);
+      popupDismissed = true;
+      syncPopupVisibility();
     });
 
     document.getElementById('popupGoBtn').addEventListener('click', () => {
-      hideFeedbackPopup(true);
+      popupDismissed = true;
+      syncPopupVisibility();
       feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
       feedbackSection.classList.add('feedback-highlight');
       setTimeout(() => feedbackSection.classList.remove('feedback-highlight'), 1800);
     });
 
     // Trigger 1: 30 seconds on page
-    setTimeout(showFeedbackPopup, 30000);
+    setTimeout(triggerFeedbackPopup, 30000);
 
-    // Trigger 2: reaching the 3rd card + auto-hide when feedback section is visible
+    // Trigger 2: scroll listener (works on every iOS/Android browser & WebView)
+    window.addEventListener('scroll', checkThirdCardOnScroll, { passive: true });
+    document.body.addEventListener('scroll', checkThirdCardOnScroll, { passive: true });
+    window.addEventListener('resize', checkThirdCardOnScroll, { passive: true });
+    sortButtons.forEach(({ el }) => el.addEventListener('click', () => {
+      setTimeout(checkThirdCardOnScroll, 60);
+    }));
+
+    // Also run IntersectionObserver as an extra signal
     if ('IntersectionObserver' in window) {
-      const fbObs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          reachedFeedback = true;
-          hideFeedbackPopup(false);
-        }
-      }, { threshold: 0.15 });
+      const fbObs = new IntersectionObserver(syncPopupVisibility, { threshold: 0.1 });
       if (feedbackSection) fbObs.observe(feedbackSection);
-
-      let thirdCardObs = null;
-      function observeThirdCard() {
-        if (thirdCardObs) thirdCardObs.disconnect();
-        const thirdCard = grid.children[2];
-        if (!thirdCard || popupShown || popupDismissed || reachedFeedback) return;
-        thirdCardObs = new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting) {
-            showFeedbackPopup();
-            thirdCardObs.disconnect();
-          }
-        }, { threshold: 0.35 });
-        thirdCardObs.observe(thirdCard);
-      }
-      observeThirdCard();
-      sortButtons.forEach(({ el }) => el.addEventListener('click', observeThirdCard));
     }
 
     const isMobile = window.innerWidth < 560;
