@@ -1000,27 +1000,7 @@
       </div>
     </section>
 
-    <section id="feedbackSection" class="feedback-card animate-in delay-2">
-      <div class="feedback-top-row">
-        <span class="feedback-badge">
-          <span class="gold-dot"></span>
-          <span>خطوة أخيرة • 10 ثوانٍ</span>
-        </span>
-      </div>
-      <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
-      <p>بناءً على معدّلك العام وتوازن العهود التسعة أعلاه، يساعدنا تقييمك السريع في قياس دقّة المقياس وتطويره.</p>
-      <iframe
-        id="feedbackEmbed"
-        data-tally-src="https://tally.so/embed/9NdGjX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        width="100%"
-        height="260"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="تقييم دقّة النتيجة"></iframe>
-    </section>
-
-    <section class="animate-in delay-3">
+    <section class="animate-in delay-2">
       <div class="section-header">
         <h2>تفاصيل كل عهد وخطوة التطوير المقترحة</h2>
         <div class="sort-toggle" role="group" aria-label="ترتيب البطاقات">
@@ -1032,6 +1012,26 @@
       <div id="covenantsGrid" class="covenants-grid"></div>
     </section>
 
+    <section id="feedbackSection" class="feedback-card animate-in delay-3">
+      <div class="feedback-top-row">
+        <span class="feedback-badge">
+          <span class="gold-dot"></span>
+          <span>خطوة أخيرة • 10 ثوانٍ</span>
+        </span>
+      </div>
+      <h2>شاركنا رأيك: إلى أي مدى تصفك هذه النتيجة؟</h2>
+      <p>يساعدنا تقييمك السريع بعد الاطلاع على نتائجك في قياس دقّة المقياس وتحسينه باستمرار.</p>
+      <iframe
+        id="feedbackEmbed"
+        data-tally-src="https://tally.so/embed/9NdGjX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        width="100%"
+        height="260"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="تقييم دقّة النتيجة"></iframe>
+    </section>
+
     <div class="actions-bar">
       <button class="btn btn-primary" onclick="window.print()">طباعة أو حفظ النتيجة PDF</button>
       <a class="btn btn-secondary" href="https://tally.so/r/Nq6bBb">إعادة تعبئة المقياس</a>
@@ -1040,12 +1040,6 @@
     <p class="footer-note">
       تُحسب الدرجات من إجاباتك وفق معادلات مقياس العهود التسعة (من 1 إلى 10 لكل عهد).
     </p>
-  </div>
-
-  <div id="floatingNudge" class="floating-feedback-nudge" role="region" aria-label="تذكير بتقييم النتيجة">
-    <span>هل تصفك هذه النتيجة؟</span>
-    <button id="nudgeGoBtn" class="nudge-go-btn" type="button">قيّم دقّتها (10 ثوانٍ)</button>
-    <button id="nudgeCloseBtn" class="nudge-close-btn" type="button" aria-label="إغلاق">×</button>
   </div>
 
   <script>
@@ -1362,44 +1356,6 @@
     embedEl.setAttribute('data-tally-src', `https://tally.so/embed/9NdGjX?${fbParams.toString()}`);
     if (typeof Tally !== 'undefined' && Tally.loadEmbeds) {
       Tally.loadEmbeds();
-    }
-
-    // Floating nudge only appears if user scrolls past feedback box without submitting
-    const feedbackSection = document.getElementById('feedbackSection');
-    const floatingNudge = document.getElementById('floatingNudge');
-    let feedbackSubmitted = false;
-    let nudgeDismissed = false;
-
-    window.addEventListener('message', (e) => {
-      try {
-        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (data && data.event === 'Tally.FormSubmitted') {
-          feedbackSubmitted = true;
-          floatingNudge.classList.remove('visible');
-        }
-      } catch (_) {}
-    });
-
-    document.getElementById('nudgeGoBtn').addEventListener('click', () => {
-      feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-
-    document.getElementById('nudgeCloseBtn').addEventListener('click', () => {
-      nudgeDismissed = true;
-      floatingNudge.classList.remove('visible');
-    });
-
-    if ('IntersectionObserver' in window && feedbackSection) {
-      const obs = new IntersectionObserver((entries) => {
-        const entry = entries[0];
-        const scrolledPast = entry.boundingClientRect.bottom < 0;
-        if (!feedbackSubmitted && !nudgeDismissed && scrolledPast) {
-          floatingNudge.classList.add('visible');
-        } else {
-          floatingNudge.classList.remove('visible');
-        }
-      }, { threshold: 0 });
-      obs.observe(feedbackSection);
     }
 
     const isMobile = window.innerWidth < 560;
